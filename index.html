@@ -166,8 +166,8 @@
     </div>
   </main> 
   
-   <script>
-    // 1. Unlock Pages + Smooth Scroll + Start Nasheed (10s offset + Fade-In)
+  <script>
+    // 1. Unlock Pages + Smooth Scroll + Start Nasheed (10s offset + Fade-In/Fade-Out)
     const openBtn = document.getElementById("open-invite-btn");
     const unlockedWrap = document.getElementById("unlocked-pages");
     const page2 = document.getElementById("page2");
@@ -178,17 +178,7 @@
 
     let isPlaying = false;
     let fadeTimer = null;
-
-    function seekNasheedToTen() {
-      try {
-        if (!audio.duration || audio.duration > 10) {
-          audio.currentTime = 10;
-        }
-      } catch (e) {}
-    }
-
-   let isPlaying = false;
-    let fadeTimer = null;
+    let isFadingOutAtEnd = false;
 
     function clearFadeTimer() {
       if (fadeTimer) {
@@ -288,7 +278,6 @@
     });
 
     // Smooth fade-out near end + loop back to 10s with fade-in
-    let isFadingOutAtEnd = false;
     audio.addEventListener("timeupdate", () => {
       if (audio.paused || !audio.duration || isNaN(audio.duration)) return;
       const remaining = audio.duration - audio.currentTime;
@@ -308,6 +297,7 @@
         fadeVolumeTo(0.75, 1000);
       }).catch(() => {});
     });
+
     // 2. Countdown Timer to Monday, 15 March 2027
     const targetDate = new Date("2027-03-15T00:00:00").getTime();
 
