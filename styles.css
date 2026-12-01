@@ -284,63 +284,81 @@ body {
 
 /* ==================== PAGE 4: EVENTS IN 3 CAPSULES ==================== */
 .sheet-4 {
-  background-image: url("./assets/4th.png");
-  justify-content: flex-start;
-  padding-top: 11%;
+  background-image: url("./assets/4th.png"), url("./4th.png");
+  display: block;
+  padding-top: 0;
 }
 
 .sheet-4-header {
-  width: 78%;
-  margin-bottom: 5.5%;
+  position: absolute;
+  top: 9.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  text-align: center;
 }
 
 .events-intro {
   font-family: "Cormorant Garamond", serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--navy-dark);
 }
 
 .capsules-container {
-  width: 76%;
-  height: 62%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 3.2%;
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .capsule-slot {
-  flex: 1;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 14px;
+  padding: 4px 12px;
   color: #ffffff;
+  text-align: center;
+}
+
+/* Exact Vertical Centers of the 3 Blue Capsule Boxes */
+.capsules-container .capsule-slot:nth-child(1) {
+  top: 37.5%; /* Mehndi Box */
+}
+
+.capsules-container .capsule-slot:nth-child(2) {
+  top: 58.2%; /* Barat Box */
+}
+
+.capsules-container .capsule-slot:nth-child(3) {
+  top: 78.8%; /* Walima Box */
 }
 
 .capsule-slot h3 {
   font-family: "Cinzel", serif;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   color: #fff5d6;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .cap-date {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .cap-detail {
-  font-size: 0.61rem;
+  font-size: 0.56rem;
   color: #e9eff8;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 /* ==================== PAGE 5: COUNTDOWN & RSVP ==================== */
@@ -438,21 +456,25 @@ body {
 
 /* ==================== PAGE 6: HUMBLE PRAYER ==================== */
 .sheet-6 {
-  background-image: url("./assets/humble-prayer.jpg");
+  background-image: url("./assets/humble-prayer.jpg"), url("./humble-prayer.jpg");
+  background-size: 100% 100%;
+  background-position: center;
 }
 
 .sheet-6-content {
   width: 78%;
-  padding: 16px 12px;
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 55%, rgba(255, 255, 255, 0) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 
 .prayer-heading {
   font-family: "Pinyon Script", cursive;
-  font-size: 2.4rem;
+  font-size: 2.45rem;
   color: var(--navy-dark);
 }
 
@@ -467,6 +489,7 @@ body {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-size: 1.02rem;
+  font-weight: 600;
   line-height: 1.45;
   color: var(--navy-soft);
 }
@@ -488,19 +511,4 @@ body {
   color: var(--navy-dark);
   border-bottom: 1px solid var(--gold-accent);
   padding-bottom: 2px;
-}
-
-@media (max-width: 400px) {
-  .script-name {
-    font-size: 2.55rem;
-  }
-  .capsule-slot h3 {
-    font-size: 0.92rem;
-  }
-  .cap-date {
-    font-size: 0.68rem;
-  }
-  .cap-detail {
-    font-size: 0.56rem;
-  }
 }
