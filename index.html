@@ -168,26 +168,10 @@
 
   <script>
     // 1. Unlock Pages + Smooth Scroll + Start Nasheed (10s offset + Fade-In)
-   const openBtn = document.getElementById("open-invite-btn");
-const unlockedWrap = document.getElementById("unlocked-pages");
-const page2 = document.getElementById("page2");
-const audio = document.getElementById("bg-nasheed");
-const audioBtn = document.getElementById("audio-toggle");
-const audioIcon = document.getElementById("audio-icon");
-const audioLabel = document.getElementById("audio-label");
-
 let isPlaying = false;
 let fadeTimer = null;
 
-function seekAndFadeIn() {
-  try {
-    if (!audio.duration || audio.duration > 10) {
-      if (audio.currentTime < 10) {
-        audio.currentTime = 10;
-      }
-    }
-  } catch (e) {}
-
+function applyFadeIn() {
   isPlaying = true;
   audioIcon.innerText = "🔊";
   audioLabel.innerText = "Pause";
@@ -206,36 +190,35 @@ function seekAndFadeIn() {
   }, 150);
 }
 
+function jumpToTenSeconds() {
+  try {
+    if (!audio.duration || audio.duration > 10) {
+      audio.currentTime = 10;
+    }
+  } catch (e) {}
+}
+
 function startNasheedFadeIn() {
-  if (isPlaying && !audio.paused) return;
+  if (!audio.paused) return;
 
   audio.volume = 0;
 
-  const beginPlay = () => {
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          seekAndFadeIn();
-        })
-        .catch(() => {
-          isPlaying = false;
-          audioIcon.innerText = "🔇";
-          audioLabel.innerText = "Play";
-        });
-    } else {
-      seekAndFadeIn();
-    }
-  };
-
-  if (audio.readyState >= 1) {
-    beginPlay();
-  } else {
-    audio.addEventListener("loadedmetadata", beginPlay, { once: true });
-    audio.load();
-    setTimeout(() => {
-      if (audio.paused) beginPlay();
-    }, 350);
+  const playPromise = audio.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        if (audio.readyState >= 1) {
+          jumpToTenSeconds();
+        } else {
+          audio.addEventListener("loadedmetadata", jumpToTenSeconds, { once: true });
+        }
+        applyFadeIn();
+      })
+      .catch(() => {
+        isPlaying = false;
+        audioIcon.innerText = "🔇";
+        audioLabel.innerText = "Play";
+      });
   }
 }
 
@@ -252,7 +235,7 @@ openBtn.addEventListener("click", () => {
 });
 
 audioBtn.addEventListener("click", () => {
-  if (isPlaying && !audio.paused) {
+  if (!audio.paused) {
     clearInterval(fadeTimer);
     audio.pause();
     isPlaying = false;
@@ -264,9 +247,7 @@ audioBtn.addEventListener("click", () => {
 });
 
 audio.addEventListener("ended", () => {
-  try {
-    audio.currentTime = 10;
-  } catch (e) {}
+  jumpToTenSeconds();
   audio.play();
 });
 </html>
