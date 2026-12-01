@@ -166,88 +166,119 @@
     </div>
   </main>
 
-  <script>
+<script>
     // 1. Unlock Pages + Smooth Scroll + Start Nasheed (10s offset + Fade-In)
-let isPlaying = false;
-let fadeTimer = null;
+    const openBtn = document.getElementById("open-invite-btn");
+    const unlockedWrap = document.getElementById("unlocked-pages");
+    const page2 = document.getElementById("page2");
+    const audio = document.getElementById("bg-nasheed");
+    const audioBtn = document.getElementById("audio-toggle");
+    const audioIcon = document.getElementById("audio-icon");
+    const audioLabel = document.getElementById("audio-label");
 
-function applyFadeIn() {
-  isPlaying = true;
-  audioIcon.innerText = "🔊";
-  audioLabel.innerText = "Pause";
+    let isPlaying = false;
+    let fadeTimer = null;
 
-  clearInterval(fadeTimer);
-  fadeTimer = setInterval(() => {
-    if (audio.paused) {
+    function applyFadeIn() {
+      isPlaying = true;
+      audioIcon.innerText = "🔊";
+      audioLabel.innerText = "Pause";
+
       clearInterval(fadeTimer);
-      return;
-    }
-    if (audio.volume < 0.75) {
-      audio.volume = Math.min(0.75, Number((audio.volume + 0.05).toFixed(2)));
-    } else {
-      clearInterval(fadeTimer);
-    }
-  }, 150);
-}
-
-function jumpToTenSeconds() {
-  try {
-    if (!audio.duration || audio.duration > 10) {
-      audio.currentTime = 10;
-    }
-  } catch (e) {}
-}
-
-function startNasheedFadeIn() {
-  if (!audio.paused) return;
-
-  audio.volume = 0;
-
-  const playPromise = audio.play();
-  if (playPromise !== undefined) {
-    playPromise
-      .then(() => {
-        if (audio.readyState >= 1) {
-          jumpToTenSeconds();
-        } else {
-          audio.addEventListener("loadedmetadata", jumpToTenSeconds, { once: true });
+      fadeTimer = setInterval(() => {
+        if (audio.paused) {
+          clearInterval(fadeTimer);
+          return;
         }
-        applyFadeIn();
-      })
-      .catch(() => {
+        if (audio.volume < 0.75) {
+          audio.volume = Math.min(0.75, Number((audio.volume + 0.05).toFixed(2)));
+        } else {
+          clearInterval(fadeTimer);
+        }
+      }, 150);
+    }
+
+    function jumpToTenSeconds() {
+      try {
+        if (!audio.duration || audio.duration > 10) {
+          audio.currentTime = 10;
+        }
+      } catch (e) {}
+    }
+
+    function startNasheedFadeIn() {
+      if (!audio.paused) return;
+
+      audio.volume = 0;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            if (audio.readyState >= 1) {
+              jumpToTenSeconds();
+            } else {
+              audio.addEventListener("loadedmetadata", jumpToTenSeconds, { once: true });
+            }
+            applyFadeIn();
+          })
+          .catch(() => {
+            isPlaying = false;
+            audioIcon.innerText = "🔇";
+            audioLabel.innerText = "Play";
+          });
+      }
+    }
+
+    openBtn.addEventListener("click", () => {
+      unlockedWrap.classList.remove("is-locked");
+      unlockedWrap.classList.add("is-open");
+      audioBtn.classList.remove("hidden-ui");
+
+      setTimeout(() => {
+        page2.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+
+      startNasheedFadeIn();
+    });
+
+    audioBtn.addEventListener("click", () => {
+      if (!audio.paused) {
+        clearInterval(fadeTimer);
+        audio.pause();
         isPlaying = false;
         audioIcon.innerText = "🔇";
         audioLabel.innerText = "Play";
-      });
-  }
-}
+      } else {
+        startNasheedFadeIn();
+      }
+    });
 
-openBtn.addEventListener("click", () => {
-  unlockedWrap.classList.remove("is-locked");
-  unlockedWrap.classList.add("is-open");
-  audioBtn.classList.remove("hidden-ui");
+    audio.addEventListener("ended", () => {
+      jumpToTenSeconds();
+      audio.play();
+    });
 
-  setTimeout(() => {
-    page2.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 80);
+    // 2. Countdown Timer to Monday, 15 March 2027
+    const targetDate = new Date("2027-03-15T00:00:00").getTime();
 
-  startNasheedFadeIn();
-});
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
 
-audioBtn.addEventListener("click", () => {
-  if (!audio.paused) {
-    clearInterval(fadeTimer);
-    audio.pause();
-    isPlaying = false;
-    audioIcon.innerText = "🔇";
-    audioLabel.innerText = "Play";
-  } else {
-    startNasheedFadeIn();
-  }
-});
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
 
-audio.addEventListener("ended", () => {
-  jumpToTenSeconds();
-  audio.play();
-});
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
 </html>
