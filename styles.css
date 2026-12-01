@@ -170,64 +170,71 @@ body {
 
 /* ==================== PAGE 2: NAMES (PINYON SCRIPT) ==================== */
 .sheet-2 {
-  background-image: url("./assets/2nd.jpg");
+  background-image: url("./assets/2nd.jpg"), url("./2nd.jpg");
 }
 
 .sheet-2-content {
-  width: 88%;
-  padding: 10px;
+  width: 78%;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .script-name {
   font-family: "Pinyon Script", cursive;
-  font-size: 3.15rem;
+  font-size: 2.55rem;
   font-weight: 400;
   color: var(--navy-dark);
-  line-height: 1.15;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+  line-height: 1.05;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 20px rgba(255, 255, 255, 0.85);
 }
 
 .love-divider {
-  width: 112px;
-  height: 54px;
+  width: 96px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent !important;
 }
 
 .love-img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: hue-rotate(300deg) saturate(85%) brightness(65%);
+  background: transparent !important;
+  mix-blend-mode: multiply;
+  filter: hue-rotate(300deg) saturate(90%) brightness(65%);
 }
 
 .fallback-heart {
-  font-size: 1.8rem;
+  font-size: 1.6rem;
   color: var(--navy-dark);
 }
 
 /* ==================== PAGE 3: PARENTS INVITATION & DUA ==================== */
 .sheet-3 {
-  background-image: url("./assets/3rd.jpg");
+  background-image: url("./assets/3rd.jpg"), url("./3rd.jpg");
 }
 
 .sheet-3-content {
-  width: 76%;
-  padding: 14px 8px;
+  width: 68%;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 62%, rgba(255, 255, 255, 0) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 6px;
 }
 
 .bismillah-text {
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   color: var(--navy-dark);
   font-weight: 600;
 }
@@ -235,50 +242,50 @@ body {
 .dua-text {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 0.92rem;
-  line-height: 1.36;
+  font-size: 0.82rem;
+  line-height: 1.28;
   color: var(--navy-soft);
 }
 
 .gold-line {
-  width: 72px;
-  height: 1.5px;
+  width: 64px;
+  height: 1.2px;
   background: var(--gold-accent);
-  margin: 2px 0;
+  margin: 1px 0;
 }
 
 .parents-invite {
-  font-size: 0.75rem;
-  line-height: 1.48;
+  font-size: 0.68rem;
+  line-height: 1.38;
   color: #1f3557;
 }
 
 .navy-highlight {
   font-family: "Cinzel", serif;
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   color: var(--navy-dark);
 }
 
 .couple-formal {
-  font-size: 0.82rem;
-  line-height: 1.38;
+  font-size: 0.74rem;
+  line-height: 1.28;
   color: var(--navy-dark);
 }
 
 .couple-formal strong {
   font-family: "Cinzel", serif;
-  font-size: 1rem;
+  font-size: 0.88rem;
   color: var(--navy-dark);
 }
 
 .relation-tag {
-  font-size: 0.67rem;
+  font-size: 0.6rem;
   color: #3b5378;
 }
 
 .with-word {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: var(--gold-accent);
 }
 
@@ -495,12 +502,12 @@ body {
 }
 
 .prayer-sign {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--navy-dark);
+  line-height: 1.5;
   margin-top: 4px;
 }
-
 .top-btn {
   margin-top: 8px;
   text-decoration: none;
