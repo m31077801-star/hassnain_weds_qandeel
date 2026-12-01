@@ -12,9 +12,9 @@
 <body>
 
   <!-- Background Nasheed (Starts at 10s with Smooth Fade-In when Open Invitation is clicked) -->
-  <audio id="bg-nasheed" preload="none" loop>
-    <source src="./assets/nasheed.mp3" type="audio/mpeg" />
-  </audio>
+ <audio id="bg-nasheed" preload="auto" playsinline loop>
+  <source src="./assets/nasheed.mp3" type="audio/mpeg" />
+</audio>
 
   <!-- Floating Nasheed Toggle Button (Appears after opening invitation) -->
   <button id="audio-toggle" class="audio-btn hidden-ui" aria-label="Toggle Nasheed">
@@ -158,8 +158,7 @@
           <p class="prayer-body">
             “May Allah bless you both, shower His blessings upon you, and unite you together in goodness, love, and harmony.”
           </p>
-          <p class="prayer-sign">— With Warm Regards, Mr. &amp; Mrs. Malik Family</p>
-
+          <p class="prayer-sign">— With Warm Regards,<br />Mr. &amp; Mrs. Malik Family</p>
           <a href="#page1" class="top-btn">Back to Top ↑</a>
         </div>
       </section>
@@ -169,99 +168,105 @@
 
   <script>
     // 1. Unlock Pages + Smooth Scroll + Start Nasheed (10s offset + Fade-In)
-    const openBtn = document.getElementById("open-invite-btn");
-    const unlockedWrap = document.getElementById("unlocked-pages");
-    const page2 = document.getElementById("page2");
-    const audio = document.getElementById("bg-nasheed");
-    const audioBtn = document.getElementById("audio-toggle");
-    const audioIcon = document.getElementById("audio-icon");
-    const audioLabel = document.getElementById("audio-label");
+   const openBtn = document.getElementById("open-invite-btn");
+const unlockedWrap = document.getElementById("unlocked-pages");
+const page2 = document.getElementById("page2");
+const audio = document.getElementById("bg-nasheed");
+const audioBtn = document.getElementById("audio-toggle");
+const audioIcon = document.getElementById("audio-icon");
+const audioLabel = document.getElementById("audio-label");
 
-    let isPlaying = false;
-    let fadeTimer = null;
+let isPlaying = false;
+let fadeTimer = null;
 
-    function startNasheedFadeIn() {
-      if (isPlaying) return;
-      try {
-        audio.volume = 0;
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            if (audio.currentTime < 10) {
-              audio.currentTime = 10;
-            }
-            isPlaying = true;
-            audioIcon.innerText = "🔊";
-            audioLabel.innerText = "Pause";
-
-            clearInterval(fadeTimer);
-            fadeTimer = setInterval(() => {
-              if (audio.volume < 0.72) {
-                audio.volume = Math.min(0.75, audio.volume + 0.03);
-              } else {
-                clearInterval(fadeTimer);
-              }
-            }, 150);
-          }).catch(() => {
-            // Audio file not uploaded yet (e.g. StackBlitz preview)
-            audioIcon.innerText = "🔇";
-            audioLabel.innerText = "Nasheed";
-          });
-        }
-      } catch (e) {}
-    }
-
-    openBtn.addEventListener("click", () => {
-      unlockedWrap.classList.remove("is-locked");
-      unlockedWrap.classList.add("is-open");
-      audioBtn.classList.remove("hidden-ui");
-
-      // Smooth scroll to Page 2 after unlocking
-      setTimeout(() => {
-        page2.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
-
-      // Start Nasheed from 10s with fade-in
-      startNasheedFadeIn();
-    });
-
-    audioBtn.addEventListener("click", () => {
-      if (isPlaying) {
-        clearInterval(fadeTimer);
-        audio.pause();
-        isPlaying = false;
-        audioIcon.innerText = "🔇";
-        audioLabel.innerText = "Play";
-      } else {
-        startNasheedFadeIn();
+function seekAndFadeIn() {
+  try {
+    if (!audio.duration || audio.duration > 10) {
+      if (audio.currentTime < 10) {
+        audio.currentTime = 10;
       }
-    });
-
-    audio.addEventListener("ended", () => {
-      audio.currentTime = 10;
-      audio.play();
-    });
-
-    // 2. Countdown Timer (Target: 16 March 2027 - Barat)
-    const targetDate = new Date("March 16, 2027 12:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-      if (diff <= 0) return;
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById("days").innerText = String(d).padStart(2, "0");
-      document.getElementById("hours").innerText = String(h).padStart(2, "0");
-      document.getElementById("minutes").innerText = String(m).padStart(2, "0");
-      document.getElementById("seconds").innerText = String(s).padStart(2, "0");
     }
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-  </script>
-</body>
+  } catch (e) {}
+
+  isPlaying = true;
+  audioIcon.innerText = "🔊";
+  audioLabel.innerText = "Pause";
+
+  clearInterval(fadeTimer);
+  fadeTimer = setInterval(() => {
+    if (audio.paused) {
+      clearInterval(fadeTimer);
+      return;
+    }
+    if (audio.volume < 0.75) {
+      audio.volume = Math.min(0.75, Number((audio.volume + 0.05).toFixed(2)));
+    } else {
+      clearInterval(fadeTimer);
+    }
+  }, 150);
+}
+
+function startNasheedFadeIn() {
+  if (isPlaying && !audio.paused) return;
+
+  audio.volume = 0;
+
+  const beginPlay = () => {
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          seekAndFadeIn();
+        })
+        .catch(() => {
+          isPlaying = false;
+          audioIcon.innerText = "🔇";
+          audioLabel.innerText = "Play";
+        });
+    } else {
+      seekAndFadeIn();
+    }
+  };
+
+  if (audio.readyState >= 1) {
+    beginPlay();
+  } else {
+    audio.addEventListener("loadedmetadata", beginPlay, { once: true });
+    audio.load();
+    setTimeout(() => {
+      if (audio.paused) beginPlay();
+    }, 350);
+  }
+}
+
+openBtn.addEventListener("click", () => {
+  unlockedWrap.classList.remove("is-locked");
+  unlockedWrap.classList.add("is-open");
+  audioBtn.classList.remove("hidden-ui");
+
+  setTimeout(() => {
+    page2.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
+
+  startNasheedFadeIn();
+});
+
+audioBtn.addEventListener("click", () => {
+  if (isPlaying && !audio.paused) {
+    clearInterval(fadeTimer);
+    audio.pause();
+    isPlaying = false;
+    audioIcon.innerText = "🔇";
+    audioLabel.innerText = "Play";
+  } else {
+    startNasheedFadeIn();
+  }
+});
+
+audio.addEventListener("ended", () => {
+  try {
+    audio.currentTime = 10;
+  } catch (e) {}
+  audio.play();
+});
 </html>
