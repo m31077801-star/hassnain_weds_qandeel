@@ -176,36 +176,55 @@
     const audioIcon = document.getElementById("audio-icon");
     const audioLabel = document.getElementById("audio-label");
 
-    let isPlaying = false;
-    let fadeTimer = null;
+ let isPlaying = false;
+let fadeTimer = null;
 
-    function applyFadeIn() {
-      isPlaying = true;
-      audioIcon.innerText = "🔊";
-      audioLabel.innerText = "Pause";
+function startNasheedFadeIn() {
+  if (!audio) return;
 
-      clearInterval(fadeTimer);
-      fadeTimer = setInterval(() => {
-        if (audio.paused) {
-          clearInterval(fadeTimer);
-          return;
-        }
-        if (audio.volume < 0.75) {
-          audio.volume = Math.min(0.75, Number((audio.volume + 0.05).toFixed(2)));
-        } else {
-          clearInterval(fadeTimer);
-        }
-      }, 150);
-    }
+  if (!audio.paused) {
+    isPlaying = true;
+    audioIcon.innerText = "🔊";
+    audioLabel.innerText = "Pause";
+    return;
+  }
 
-    function jumpToTenSeconds() {
+  audio.volume = 0.1;
+
+  audio.play().then(() => {
+    isPlaying = true;
+    audioIcon.innerText = "🔊";
+    audioLabel.innerText = "Pause";
+
+    setTimeout(() => {
       try {
-        if (!audio.duration || audio.duration > 10) {
+        if (audio.duration && audio.duration > 10) {
+          audio.currentTime = 10;
+        } else if (!audio.duration) {
           audio.currentTime = 10;
         }
       } catch (e) {}
-    }
+    }, 150);
 
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      if (audio.paused) {
+        clearInterval(fadeTimer);
+        return;
+      }
+      if (audio.volume < 0.75) {
+        audio.volume = Math.min(0.75, Number((audio.volume + 0.05).toFixed(2)));
+      } else {
+        clearInterval(fadeTimer);
+      }
+    }, 150);
+  }).catch((err) => {
+    console.log("Audio play error:", err);
+    isPlaying = false;
+    audioIcon.innerText = "🔇";
+    audioLabel.innerText = "Play";
+  });
+}
     function startNasheedFadeIn() {
       if (!audio.paused) return;
 
